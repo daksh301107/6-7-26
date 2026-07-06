@@ -1,0 +1,25 @@
+version: "3.8"
+
+services:
+  backend:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - ALLOWED_ORIGINS=http://localhost:5500,http://127.0.0.1:5500,http://localhost:8080,http://localhost
+    volumes:
+      - model-cache:/app
+
+  frontend:
+    image: python:3.11-slim
+    working_dir: /site
+    volumes:
+      - ./index.html:/site/index.html:ro
+    ports:
+      - "8080:8080"
+    command: python -m http.server 8080
+    depends_on:
+      - backend
+
+volumes:
+  model-cache:
